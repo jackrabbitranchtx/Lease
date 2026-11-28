@@ -215,11 +215,10 @@ Unused tags become available to all members.
 1. All Texas Parks and Wildlife Department (TPWD) regulations apply.  
 2. Any member who knowingly ignores or violates these rules may be required to relinquish membership **without refund**.
 
-
-
-
-
-
+\n
+\n
+\n
+\n
 Signature of Primary Hunter: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
 Date: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
