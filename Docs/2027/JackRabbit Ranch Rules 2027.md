@@ -1,4 +1,4 @@
-# **Deer Lease Rules**
+# **<H1>Deer Lease Rules</H1>**
 <br>
 
 ## **1\. Membership, Access & Check-In Requirements**
