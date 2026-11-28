@@ -170,32 +170,58 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
 
-    const calendar = new FullCalendar.Calendar(
-        document.getElementById('calendar'),
-        {
-            initialView: 'dayGridMonth',
+const calendar = new FullCalendar.Calendar(
+    document.getElementById('calendar'),
+    {
+        initialView: 'dayGridMonth',
 
-            headerToolbar: {
-                left: 'prev,next today',
-                center: 'title',
-                right: 'dayGridMonth,timeGridWeek,listMonth'
-            },
+        headerToolbar: {
+            left: 'prev,next today',
+            center: 'title',
+            right: 'dayGridMonth,timeGridWeek,listMonth'
+        },
 
-            height: 'auto',
+        events: 'events.json',
 
-            eventDisplay: 'block',
+        dayMaxEvents: true,
 
-            events: 'events.json',
+        displayEventTime: true,
 
-            eventClick: function(info) {
+        eventDisplay: 'block',
 
-                if (info.event.url) {
-                    info.jsEvent.preventDefault();
-                    window.open(info.event.url, '_blank');
+        eventContent: function(arg) {
+
+            const location =
+                arg.event.extendedProps.location || '';
+
+            const wrapper = document.createElement('div');
+
+            wrapper.innerHTML = `
+                <div style="font-weight:600;">
+                    ${arg.event.title}
+                </div>
+                ${
+                    location
+                    ? `<div style="
+                            font-size:11px;
+                            opacity:0.9;
+                            white-space:normal;
+                            overflow:hidden;
+                            text-overflow:ellipsis;
+                       ">
+                       </div>`
+                    : ''
                 }
-            }
+            `;
+
+            return {
+                domNodes: [wrapper]
+            };
         }
-    );
+    }
+);
+
+calendar.render();
 
     calendar.render();
 });
