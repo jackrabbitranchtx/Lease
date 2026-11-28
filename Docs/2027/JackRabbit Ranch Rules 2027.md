@@ -179,10 +179,6 @@ Unused tags become available to all members.
 
 ---
 
-## 
-
-## 
-
 ## **9\. Work Days & Member Participation**
 
 ### **Annual Work Weekend Requirement**
