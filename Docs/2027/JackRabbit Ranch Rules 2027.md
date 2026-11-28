@@ -1,6 +1,5 @@
 # **Deer Lease Rules**
 
----
 
 ## **1\. Membership, Access & Check-In Requirements**
 
