@@ -5,18 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Community Events & Resources</title>
 
-    <!-- FullCalendar CSS -->
+    <!-- FullCalendar -->
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.css">
 
     <style>
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            margin: 0;
             font-family: Arial, sans-serif;
+            line-height: 1.6;
             background: #f5f7fa;
             color: #333;
         }
@@ -37,44 +39,52 @@
         nav a {
             color: white;
             text-decoration: none;
-            margin: 0 15px;
+            margin: 0 1rem;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
         }
 
         .container {
             max-width: 1400px;
-            margin: 20px auto;
-            padding: 0 20px;
+            margin: 2rem auto;
+            padding: 0 1rem;
         }
 
-        .layout {
+        .grid {
             display: grid;
             grid-template-columns: 3fr 1fr;
-            gap: 24px;
+            gap: 2rem;
         }
 
         .card {
             background: white;
+            padding: 1.5rem;
             border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            color: #1f2937;
         }
 
         #calendar {
-            max-width: 100%;
+            min-height: 700px;
         }
 
         .docs-list {
             list-style: none;
-            padding: 0;
         }
 
         .docs-list li {
-            margin-bottom: 12px;
+            margin-bottom: 0.75rem;
         }
 
         .docs-list a {
-            text-decoration: none;
             color: #2563eb;
+            text-decoration: none;
         }
 
         .docs-list a:hover {
@@ -82,15 +92,15 @@
         }
 
         footer {
-            margin-top: 30px;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
             background: #1f2937;
             color: white;
-            text-align: center;
-            padding: 15px;
         }
 
         @media (max-width: 900px) {
-            .layout {
+            .grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -99,42 +109,97 @@
 <body>
 
 <header>
-    <h1>JackRabbit Ranch - Rocksprings, Texas</h1>
-    <p>Upcoming calendar events and deer lease documentation</p>
+    <h1>Community Events & Resources</h1>
+    <p>Stay informed about upcoming events and access project documents.</p>
 </header>
 
 <nav>
-    <a href="#events">Events</a>
+    <a href="#calendar-section">Events</a>
     <a href="#documents">Documents</a>
 </nav>
 
 <div class="container">
-    <div class="layout">
+    <div class="grid">
 
-        <section id="events" class="card">
-            <h2>Event Calendar</h2>
+        <!-- Calendar Section -->
+        <section id="calendar-section" class="card">
+            <h2>Upcoming Events</h2>
             <div id="calendar"></div>
         </section>
 
+        <!-- Documents Section -->
         <aside id="documents" class="card">
             <h2>Documents</h2>
 
             <ul class="docs-list">
                 <li>
-                    <a href="https://github.com/jackrabbitranchtx/Lease/tree/main/Docs"
-                       target="_blank">
+                    <a href="./docs/" target="_blank">
                         📁 Browse All Documents
                     </a>
                 </li>
 
                 <li>
-                    <a href="https://github.com/your-org/your-repo/blob/main/docs/project-plan.pdf"
-                       target="_blank">
+                    <a href="./docs/project-plan.pdf" target="_blank">
                         📄 Project Plan
                     </a>
                 </li>
 
                 <li>
-                    <a href="https://github.com/your-org/your-repo/blob/main/docs/meeting-notes.pdf"
-                       target="_blank">
-                        📄 Meeting 
+                    <a href="./docs/meeting-notes.pdf" target="_blank">
+                        📄 Meeting Notes
+                    </a>
+                </li>
+
+                <li>
+                    <a href="./docs/event-guidelines.pdf" target="_blank">
+                        📄 Event Guidelines
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 Community Events Portal
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    const calendar = new FullCalendar.Calendar(
+        document.getElementById('calendar'),
+        {
+            initialView: 'dayGridMonth',
+
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,listMonth'
+            },
+
+            height: 'auto',
+
+            eventDisplay: 'block',
+
+            events: 'events.json',
+
+            eventClick: function(info) {
+
+                if (info.event.url) {
+                    info.jsEvent.preventDefault();
+                    window.open(info.event.url, '_blank');
+                }
+            }
+        }
+    );
+
+    calendar.render();
+});
+</script>
+
+</body>
+</html>
