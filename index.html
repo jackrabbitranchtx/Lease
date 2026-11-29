@@ -1,156 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JackRabbit Ranch</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- FullCalendar -->
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.css">
+<title>JackRabbit Ranch</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.css">
 
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            background: #f5f7fa;
-            color: #333;
-        }
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        header {
-            background: #1f2937;
-            color: white;
-            padding: 1.5rem;
-            text-align: center;
-        }
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background: #f5f7fa;
+    color: #333;
+}
 
-        nav {
-            background: #374151;
-            padding: 0.75rem;
-            text-align: center;
-        }
+header {
+    background: #1f2937;
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 1rem;
-        }
+.container {
+    max-width: 1800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
 
-        nav a:hover {
-            text-decoration: underline;
-        }
+.grid {
+    display: grid;
+    grid-template-columns: 280px 1fr 280px;
+    gap: 1.5rem;
+}
 
-        .container {
-            max-width: 1400px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-        }
+.card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.10);
+}
 
-        .grid {
-            display: grid;
-            grid-template-columns: 3fr 1fr;
-            gap: 2rem;
-        }
+h2 {
+    margin-bottom: 1rem;
+    color: #1f2937;
+}
 
-        .card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 10px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-        }
+/* Upcoming Events */
 
-        h2 {
-            margin-bottom: 1rem;
-            color: #1f2937;
-        }
+.event-list {
+    list-style: none;
+}
 
-        #calendar {
-            min-height: 700px;
-        }
+.event-list li {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #eee;
+}
 
-        .docs-list {
-            list-style: none;
-        }
+.event-date {
+    font-weight: bold;
+    color: #2563eb;
+    font-size: 0.9rem;
+}
 
-        .docs-list li {
-            margin-bottom: 0.75rem;
-        }
+.event-title {
+    font-weight: 600;
+    margin-top: 4px;
+}
 
-        .docs-list a {
-            color: #2563eb;
-            text-decoration: none;
-        }
+.event-location {
+    color: #666;
+    font-size: 0.85rem;
+}
 
-        .docs-list a:hover {
-            text-decoration: underline;
-        }
+.event-link {
+    color: #2563eb;
+    text-decoration: none;
+}
 
-        footer {
-            text-align: center;
-            padding: 1.5rem;
-            margin-top: 2rem;
-            background: #1f2937;
-            color: white;
-        }
+.event-link:hover {
+    text-decoration: underline;
+}
 
-        @media (max-width: 900px) {
-            .grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+/* Calendar */
+
+#calendar {
+    min-height: 800px;
+}
+
+.fc-daygrid-event {
+    white-space: normal !important;
+    padding: 2px 4px;
+}
+
+.fc-event-main {
+    overflow: visible;
+}
+
+/* Documents */
+
+.docs-list {
+    list-style: none;
+}
+
+.docs-list li {
+    margin-bottom: 10px;
+}
+
+.docs-list a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.docs-list a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    background: #1f2937;
+    color: white;
+}
+
+/* Mobile */
+
+@media (max-width: 1200px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    #calendar {
+        min-height: 600px;
+    }
+}
+</style>
 </head>
+
 <body>
 
 <header>
     <h1>JackRabbit Ranch</h1>
-    <p>Information about upcoming events and access lease documents.</p>
+    <p>Information about upcoming events and access to lease documents.</p>
 </header>
 
 <div class="container">
     <div class="grid">
 
-        <!-- Calendar Section -->
+        <!-- LEFT COLUMN -->
+
+        <aside id="upcoming-events" class="card">
+
+            <h2>📅 Next 5 Events</h2>
+
+            <ul id="event-list" class="event-list">
+                <li>Loading events...</li>
+            </ul>
+
+        </aside>
+
+        <!-- CENTER COLUMN -->
+
         <section id="calendar-section" class="card">
+
             <h2>Upcoming Events</h2>
+
             <div id="calendar"></div>
+
         </section>
 
-        <!-- Documents Section -->
+        <!-- RIGHT COLUMN -->
+
         <aside id="documents" class="card">
+
             <h2>Useful Links</h2>
 
             <ul class="docs-list">
+
                 <li>
-                    <a href="https://github.com/jackrabbitranchtx/Lease/tree/main/Docs" target="_blank">
+                    <a href="https://github.com/jackrabbitranchtx/Lease/tree/main/Docs"
+                       target="_blank">
                         📁 Lease Documents
                     </a>
                 </li>
 
                 <li>
-                    <a href="https://github.com/jackrabbitranchtx/Lease/blob/main/Docs/2027/Current%20Projects" target="_blank">
+                    <a href="https://github.com/jackrabbitranchtx/Lease/blob/main/Docs/2027/Current%20Projects"
+                       target="_blank">
                         📄 Current Projects
                     </a>
                 </li>
-                
+
                 <li>
-                    <a href="https://github.com/jackrabbitranchtx/Lease/blob/main/Docs/2026/Contact%20List.md" target="_blank">
+                    <a href="https://github.com/jackrabbitranchtx/Lease/blob/main/Docs/2026/Contact%20List.md"
+                       target="_blank">
                         📞 Current Contact List
                     </a>
                 </li>
-                
+
                 <li>
-                    <a href="https://tpwd.texas.gov/regulations/outdoor-annual/regs/counties/edwards" target="_blank">
+                    <a href="https://tpwd.texas.gov/regulations/outdoor-annual/regs/counties/edwards"
+                       target="_blank">
                         🔗 TPWD Edwards County
                     </a>
-                </li>  
+                </li>
+
             </ul>
+
         </aside>
 
     </div>
@@ -165,64 +233,171 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
 
-const calendar = new FullCalendar.Calendar(
-    document.getElementById('calendar'),
-    {
-        initialView: 'dayGridMonth',
+    /* NEXT 5 UPCOMING EVENTS */
 
-        headerToolbar: {
-            left: 'prev,next today',
-            center: 'title',
-            right: ''
-        },
+    fetch('events.json')
+        .then(response => response.json())
+        .then(events => {
 
-        showNonCurrentDates: false,
+            const today = new Date();
 
-        fixedWeekCount: false,
-        
-        events: 'events.json',
+            const upcoming = events
+                .filter(event =>
+                    new Date(event.start) >= today)
+                .sort((a, b) =>
+                    new Date(a.start) -
+                    new Date(b.start))
+                .slice(0, 5);
 
-        dayMaxEvents: true,
+            const eventList =
+                document.getElementById('event-list');
 
-        displayEventTime: true,
+            eventList.innerHTML = '';
 
-        eventDisplay: 'block',
+            if (upcoming.length === 0) {
 
-        eventContent: function(arg) {
+                eventList.innerHTML =
+                    '<li>No upcoming events.</li>';
 
-            const location =
-                arg.event.extendedProps.location || '';
+                return;
+            }
 
-            const wrapper = document.createElement('div');
+            upcoming.forEach(event => {
 
-            wrapper.innerHTML = `
-                <div style="font-weight:600;">
-                    ${arg.event.title}
-                </div>
-                ${
-                    location
-                    ? `<div style="
-                            font-size:11px;
-                            opacity:0.9;
-                            white-space:normal;
-                            overflow:hidden;
-                            text-overflow:ellipsis;
-                       ">
-                       </div>`
-                    : ''
+                const date =
+                    new Date(event.start);
+
+                const formattedDate =
+                    date.toLocaleDateString(
+                        'en-US',
+                        {
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric'
+                        });
+
+                const location =
+                    event.extendedProps?.location || '';
+
+                const url =
+                    event.url || '';
+
+                const li =
+                    document.createElement('li');
+
+                li.innerHTML = `
+                    <div class="event-date">
+                        ${formattedDate}
+                    </div>
+
+                    <div class="event-title">
+                        ${
+                            url
+                            ? `<a class="event-link"
+                                  href="${url}"
+                                  target="_blank">
+                                  ${event.title}
+                               </a>`
+                            : event.title
+                        }
+                    </div>
+
+                    ${
+                        location
+                        ? `<div class="event-location">
+                              📍 ${location}
+                           </div>`
+                        : ''
+                    }
+                `;
+
+                eventList.appendChild(li);
+            });
+
+        })
+        .catch(() => {
+
+            document.getElementById('event-list')
+                .innerHTML =
+                '<li>Unable to load events.</li>';
+
+        });
+
+    /* CALENDAR */
+
+    const calendar = new FullCalendar.Calendar(
+        document.getElementById('calendar'),
+        {
+            initialView: 'dayGridMonth',
+
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: ''
+            },
+
+            showNonCurrentDates: false,
+
+            fixedWeekCount: false,
+
+            dayMaxEvents: true,
+
+            displayEventTime: true,
+
+            eventDisplay: 'block',
+
+            height: 'auto',
+
+            events: 'events.json',
+
+            eventContent: function(arg) {
+
+                const location =
+                    arg.event.extendedProps.location || '';
+
+                const wrapper =
+                    document.createElement('div');
+
+                wrapper.innerHTML = `
+                    <div style="font-weight:600;">
+                        ${arg.event.title}
+                    </div>
+
+                    ${
+                        location
+                        ? `<div style="
+                                font-size:11px;
+                                opacity:.9;
+                                white-space:normal;
+                            ">
+                                📍 ${location}
+                           </div>`
+                        : ''
+                    }
+                `;
+
+                return {
+                    domNodes: [wrapper]
+                };
+            },
+
+            eventClick: function(info) {
+
+                if (info.event.url) {
+
+                    info.jsEvent.preventDefault();
+
+                    window.open(
+                        info.event.url,
+                        '_blank'
+                    );
                 }
-            `;
-
-            return {
-                domNodes: [wrapper]
-            };
+            }
         }
-    }
-);
-
-calendar.render();
+    );
 
     calendar.render();
+
 });
 </script>
 
