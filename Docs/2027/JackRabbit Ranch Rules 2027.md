@@ -18,9 +18,10 @@
 
 1. All guests must be accompanied by the sponsoring member. The member is 100% responsible for the guests safety, conduct, and rule compliance.  
 2. During hunting season:  
+   * Guests outside of immediate family are allowed from January 1st through the end of the MLD season.
    * Guests may utilize the sponsoring member's tag allotment.  
    * Guests **must** be accompanied at all times by the lease member while hunting.  
-   * The lease member is responsible for all actions of the guest.  
+   * The lease member is responsible for all actions of the guest.
 3. Outside hunting season:  
    * Guests are welcome.  
    * Lease members have priority use of hunting stands.  
@@ -68,7 +69,7 @@ Hunters are allowed to harvest:
 
 ### **After the February 1 Meeting:**
 
-Unused tags become available to all members.
+* Unused tags become available to all members.
 
 ### **Tag Rules**
 
@@ -77,12 +78,12 @@ Unused tags become available to all members.
    ### **Buck Criteria**
 
    Bucks harvested must be:  
-* Cull bucks only  
-* 4.5 years old or older  
-* Meet one or more of the following characteristics:  
-  * No brow tines  
-  * High and tight racks (inside the ears)  
-  * Seven points or fewer
+  * Cull bucks only  
+  * 4.5 years old or older  
+  * Meet one or more of the following characteristics:  
+    * No brow tines  
+    * High and tight racks (inside the ears)  
+    * Seven points or fewer
 
 ---
 
